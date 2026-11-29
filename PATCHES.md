@@ -25,3 +25,7 @@ Original GPL-3.0 license retained.
 ## v4
 
 - Enabled AGP resource value generation to preserve the existing Telegram backup token resource and fix release configuration.
+
+## v5
+
+- Removed the obsolete transitive Kotlin Android Extensions runtime from dependency resolution; modern Parcelize runtime supplies the overlapping classes.
