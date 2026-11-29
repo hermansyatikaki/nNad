@@ -192,14 +192,11 @@ class BackupRepository @Inject constructor(
 
                     BackupSection.SOURCES -> {
                         val sources = input.readJsonArray<SourceBackup>(serializer()).toList()
-                        if (!isMerge && sources.isNotEmpty()) {
-                            // The backup holds only the enabled sources, so a plain upsert would keep every
-                            // source already enabled here, e.g. the defaults enabled on a fresh install.
-                            // Replace the selection instead; merging keeps adding to it.
-                            database.getSourcesDao().disableAllSources()
-                        }
-                        sources.asSequence().restoreToDb {
-                            getSourcesDao().upsert(it.toEntity())
+                        CompositeResult.EMPTY + runCatchingCancellable {
+                            database.withTransaction {
+                                mangaSourcesRepository.disableAllSources()
+                                sources.forEach { database.getSourcesDao().upsert(it.toEntity()) }
+                            }
                         }
                     }
 

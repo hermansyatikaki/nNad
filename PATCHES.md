@@ -29,3 +29,7 @@ Original GPL-3.0 license retained.
 ## v5
 
 - Removed the obsolete transitive Kotlin Android Extensions runtime from dependency resolution; modern Parcelize runtime supplies the overlapping classes.
+
+## v6
+
+- Fixed Kotlin 2.4 compilation errors in five classes: atomic source backup restoration without nonexistent merge flag, explicit SQL argument array types, Biometric alpha07 default cancellation API, and required Webtoon image child nullability.
