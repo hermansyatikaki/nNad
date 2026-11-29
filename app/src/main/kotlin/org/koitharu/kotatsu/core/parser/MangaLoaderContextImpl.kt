@@ -22,6 +22,8 @@ import org.koitharu.kotatsu.core.util.ext.toMimeType
 import org.koitharu.kotatsu.core.util.ext.use
 import org.koitharu.kotatsu.parsers.MangaLoaderContext
 import org.koitharu.kotatsu.parsers.MangaParser
+import org.koitharu.kotatsu.parsers.ParsersBundle
+import org.koitharu.kotatsu.parsers.core.ParsersBundleImpl
 import org.koitharu.kotatsu.parsers.bitmap.Bitmap
 import org.koitharu.kotatsu.parsers.config.MangaSourceConfig
 import org.koitharu.kotatsu.parsers.model.MangaSource
@@ -40,13 +42,15 @@ class MangaLoaderContextImpl @Inject constructor(
 	private val webViewExecutor: WebViewExecutor,
 ) : MangaLoaderContext() {
 
+	override val parsers: ParsersBundle = ParsersBundleImpl
+
 	private val jsTimeout = TimeUnit.SECONDS.toMillis(4)
 
 	@Deprecated("Provide a base url")
 	@SuppressLint("SetJavaScriptEnabled")
 	override suspend fun evaluateJs(script: String): String? = evaluateJs("", script)
 
-	override suspend fun evaluateJs(baseUrl: String, script: String): String? = evaluateJs(baseUrl, script, jsTimeout)
+	private suspend fun evaluateJs(baseUrl: String, script: String): String? = evaluateJs(baseUrl, script, jsTimeout)
 
 	override suspend fun evaluateJs(baseUrl: String, script: String, timeout: Long): String? = withTimeout(timeout) {
 		webViewExecutor.evaluateJs(baseUrl, script)

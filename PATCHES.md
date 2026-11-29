@@ -41,3 +41,9 @@ Original GPL-3.0 license retained.
 ## v8
 
 - Migrated native library extraction to AGP packagingOptions.jniLibs.useLegacyPackaging, preserving existing extraction behavior.
+
+## v9
+
+- Replaced Kaisoku Parsers with the actively maintained Kotatsu-Redo library at 8e4b04f3df (2026-11-23), using the same JitPack coordinates as Futon and Kotatsu-Redo.
+- Adapted the app to the new ParserMangaSource and ParsersBundle contracts, keeping bundled parsers only and preserving source-name based persistence. No remote executable bundle loading added.
+- Upstream Voratoon now uses the browse HTML payload instead of the removed proxy API. Ikiru upstream still uses the retired API; a separate parser repair is required.
