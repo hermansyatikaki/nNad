@@ -33,3 +33,7 @@ Original GPL-3.0 license retained.
 ## v6
 
 - Fixed Kotlin 2.4 compilation errors in five classes: atomic source backup restoration without nonexistent merge flag, explicit SQL argument array types, Biometric alpha07 default cancellation API, and required Webtoon image child nullability.
+
+## v7
+
+- Enabled non-final Android resource IDs required by AGP optimized R8 resource shrinking. Preserves minification and resource shrinking.
