@@ -67,6 +67,9 @@ android {
 		resValues true
 	}
 	packagingOptions {
+		jniLibs {
+			useLegacyPackaging true
+		}
 		resources {
 			excludes += [
 				'META-INF/README.md',

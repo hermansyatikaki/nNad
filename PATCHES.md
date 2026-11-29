@@ -37,3 +37,7 @@ Original GPL-3.0 license retained.
 ## v7
 
 - Enabled non-final Android resource IDs required by AGP optimized R8 resource shrinking. Preserves minification and resource shrinking.
+
+## v8
+
+- Migrated native library extraction to AGP packagingOptions.jniLibs.useLegacyPackaging, preserving existing extraction behavior.
