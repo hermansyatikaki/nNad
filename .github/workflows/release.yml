@@ -1,0 +1,60 @@
+name: Release unsigned APKs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - name: Build release
+        run: bash gradlew :app:assembleRelease --no-daemon --stacktrace
+      - name: Verify and collect APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/arm32 dist/arm64
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import shutil, zipfile
+          apks = list(Path('app/build/outputs/apk/release').glob('*.apk'))
+          assert len(apks) == 2, apks
+          for abi, folder in [('armeabi-v7a', 'arm32'), ('arm64-v8a', 'arm64')]:
+              matches = [p for p in apks if abi in p.name]
+              assert len(matches) == 1, matches
+              apk = matches[0]
+              with zipfile.ZipFile(apk) as z:
+                  native = {n.split('/')[1] for n in z.namelist() if n.startswith('lib/') and n.endswith('.so')}
+                  assert native == {abi}, (apk, native)
+              shutil.copy2(apk, f'dist/{folder}/nNad-{abi}-unsigned.apk')
+          PYCODE
+          for apk in dist/*/*.apk; do
+            if "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"; then
+              echo "Unexpected signed APK: $apk"
+              exit 1
+            fi
+            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='miku.kotatsu'"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nNad-release-armeabi-v7a-unsigned
+          path: dist/arm32/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nNad-release-arm64-v8a-unsigned
+          path: dist/arm64/*.apk
+          if-no-files-found: error

@@ -1,0 +1,13 @@
+# nNad maintenance v1
+
+Base: KotatsuApp/Kotatsu 34f6e5232bf7f0bcdf8f3fbddb986697518e82a4 (9.4.1).
+Parser: glitch-228/kaisoku-parsers b63e4bcdeed8b3ec48bad9a1b3248dd39ff213e9.
+
+Backports from AppFuton/Futon: 21f5cc9d287e, 6376811a73a1, 96aacf3a3e73, acb4e67569bd, af2688f02b32, bb6eb67bfe3a, bcb45d0edc36.
+Backports from Kotatsu-Redo/Kotatsu-Redo: 8fa6ad0771fa, ddc4be1f17e6.
+
+Application ID changed; Kotlin namespace preserved to avoid changing parser API package names. Sync provider and account identifiers isolated. Original upstream workflows preserved outside the active workflow directory to prevent unrelated automation. Release APKs are unsigned, split for ARM 32-bit and ARM 64-bit.
+
+Parser WebView network interception is not integrated; sources requiring it may not function. Other upstream issues remain open. No local build or device test performed.
+
+Original GPL-3.0 license retained.
