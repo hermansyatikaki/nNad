@@ -15,5 +15,9 @@ Original GPL-3.0 license retained.
 ## v2
 
 - Fixed missing sdkmanager in CI using Android SDK setup action.
-- Upgraded toolchain and 28 dependency entries with pinned versions. Android 6/API 23 remains supported: WebKit 1.15.0, WorkManager 2.11.2, Biometric alpha07. Conscrypt retained due to upstream crash warning. Compile SDK 37; target SDK unchanged.
+- Upgraded toolchain and 29 dependency entries with pinned versions. Android 6/API 23 remains supported: WebKit 1.15.0, WorkManager 2.11.2, Biometric alpha07. Conscrypt retained due to upstream crash warning. Compile SDK 37; target SDK unchanged.
 - Ordered asynchronous history writes, rejected stale/invalid reader page callbacks, corrected double-page invalid positions and updated stored chapter counts when reading progress is recalculated. Addresses aspects of upstream #1589, #1580 and reading-progress race; runtime verification still required.
+
+## v3
+
+- Corrected Android SDK package identifier from platforms;android-37 to platforms;android-37.0, verified against Google SDK repository metadata.
