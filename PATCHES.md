@@ -21,3 +21,7 @@ Original GPL-3.0 license retained.
 ## v3
 
 - Corrected Android SDK package identifier from platforms;android-37 to platforms;android-37.0, verified against Google SDK repository metadata.
+
+## v4
+
+- Enabled AGP resource value generation to preserve the existing Telegram backup token resource and fix release configuration.
