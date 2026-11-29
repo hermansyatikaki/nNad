@@ -339,8 +339,8 @@ class ReaderViewModel @Inject constructor(
         stateChangeJob = launchJob(Dispatchers.Default) {
             prevJob?.cancelAndJoin()
             loadingJob?.join()
-            if (pages.size != content.value.pages.size) {
-                return@launchJob // TODO
+            if (pages !== content.value.pages || lowerPos < 0 || upperPos < lowerPos || upperPos > pages.lastIndex) {
+                return@launchJob
             }
             val centerPos = (lowerPos + upperPos) / 2
             pages.getOrNull(centerPos)?.let { page ->

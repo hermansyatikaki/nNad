@@ -2,6 +2,7 @@ package org.koitharu.kotatsu.history.domain
 
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -15,30 +16,40 @@ import javax.inject.Inject
 
 class HistoryUpdateUseCase @Inject constructor(
 	private val historyRepository: HistoryRepository,
+	private val saveOrder: HistorySaveOrder,
 ) {
 
 	suspend operator fun invoke(manga: Manga, readerState: ReaderState, percent: Float) {
-		historyRepository.addOrUpdate(
+		save(saveOrder.next(), manga, readerState, percent)
+	}
+
+	private suspend fun save(sequence: Long, manga: Manga, readerState: ReaderState, percent: Float) {
+		saveOrder.runIfLatest(manga.id, sequence) {
+			historyRepository.addOrUpdate(
 			manga = manga,
 			chapterId = readerState.chapterId,
 			page = readerState.page,
 			scroll = readerState.scroll,
 			percent = percent,
 			force = false,
-		)
+			)
+		}
 	}
 
 	fun invokeAsync(
 		manga: Manga,
 		readerState: ReaderState,
 		percent: Float
-	) = processLifecycleScope.launch(Dispatchers.Default, CoroutineStart.ATOMIC) {
+	): Job {
+		val sequence = saveOrder.next()
+		return processLifecycleScope.launch(Dispatchers.Default, CoroutineStart.ATOMIC) {
 		runCatchingCancellable {
 			withContext(NonCancellable) {
-				invoke(manga, readerState, percent)
+				save(sequence, manga, readerState, percent)
 			}
 		}.onFailure {
 			it.printStackTraceDebug()
 		}
+	}
 	}
 }

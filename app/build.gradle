@@ -13,8 +13,8 @@ plugins {
 }
 
 android {
-	compileSdk = 36
-	buildToolsVersion = '35.0.0'
+	compileSdk = 37
+	buildToolsVersion = '36.0.0'
 	namespace = 'org.koitharu.kotatsu'
 
 	defaultConfig {
@@ -23,7 +23,6 @@ android {
 		targetSdk = 36
 		versionCode = 1033
 		versionName = '9.4.1'
-		generatedDensities = []
 		testInstrumentationRunner 'org.koitharu.kotatsu.HiltTestRunner'
 		ksp {
 			arg('room.generateKotlin', 'true')
@@ -80,11 +79,11 @@ android {
 	}
 	compileOptions {
 		coreLibraryDesugaringEnabled true
-		sourceCompatibility JavaVersion.VERSION_11
-		targetCompatibility JavaVersion.VERSION_11
+		sourceCompatibility JavaVersion.VERSION_17
+		targetCompatibility JavaVersion.VERSION_17
 	}
 	kotlinOptions {
-		jvmTarget = JavaVersion.VERSION_11.toString()
+		jvmTarget = JavaVersion.VERSION_17.toString()
 		freeCompilerArgs += [
 			'-opt-in=kotlin.ExperimentalStdlibApi',
 			'-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi',

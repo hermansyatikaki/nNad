@@ -11,3 +11,9 @@ Application ID changed; Kotlin namespace preserved to avoid changing parser API 
 Parser WebView network interception is not integrated; sources requiring it may not function. Other upstream issues remain open. No local build or device test performed.
 
 Original GPL-3.0 license retained.
+
+## v2
+
+- Fixed missing sdkmanager in CI using Android SDK setup action.
+- Upgraded toolchain and 28 dependency entries with pinned versions. Android 6/API 23 remains supported: WebKit 1.15.0, WorkManager 2.11.2, Biometric alpha07. Conscrypt retained due to upstream crash warning. Compile SDK 37; target SDK unchanged.
+- Ordered asynchronous history writes, rejected stale/invalid reader page callbacks, corrected double-page invalid positions and updated stored chapter counts when reading progress is recalculated. Addresses aspects of upstream #1589, #1580 and reading-progress race; runtime verification still required.

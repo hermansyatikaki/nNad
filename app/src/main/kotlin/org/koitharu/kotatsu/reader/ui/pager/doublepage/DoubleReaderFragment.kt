@@ -142,7 +142,7 @@ open class DoubleReaderFragment : BaseReaderFragment<FragmentReaderDoubleBinding
 	private fun getCurrentItem() = (requireViewBinding().recyclerView.layoutManager as LinearLayoutManager)
 		.findFirstCompletelyVisibleItemPosition().toPagePosition()
 
-	private fun Int.toPagePosition() = this and 1.inv()
+	private fun Int.toPagePosition() = if (this < 0) this else this and 1.inv()
 
 	private inner class PageScrollListener : RecyclerView.OnScrollListener() {
 

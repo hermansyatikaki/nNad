@@ -18,8 +18,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-37 build-tools;36.0.0'
+          log-accepted-android-sdk-licenses: false
       - name: Build release
         run: bash gradlew :app:assembleRelease --no-daemon --stacktrace
       - name: Verify and collect APKs
@@ -42,11 +45,11 @@ jobs:
               shutil.copy2(apk, f'dist/{folder}/nNad-{abi}-unsigned.apk')
           PYCODE
           for apk in dist/*/*.apk; do
-            if "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"; then
+            if "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"; then
               echo "Unexpected signed APK: $apk"
               exit 1
             fi
-            "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep -F "package: name='miku.kotatsu'"
+            "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='miku.kotatsu'"
           done
       - uses: actions/upload-artifact@v4
         with:

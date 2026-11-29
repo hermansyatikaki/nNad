@@ -52,7 +52,7 @@ class ProgressUpdateUseCase @Inject constructor(
 		val pagePercent = (history.page + 1) / pagesCount.toFloat()
 		val ppc = 1f / chaptersCount
 		val result = ppc * chapterIndex + ppc * pagePercent
-		if (result != history.percent) {
+		if (result != history.percent || chaptersCount != history.chaptersCount) {
 			database.withTransaction {
 				// Loading metadata may outlive a newer reader save. Never restore that stale snapshot.
 				if (database.getHistoryDao().find(manga.id) == history) {
@@ -60,6 +60,7 @@ class ProgressUpdateUseCase @Inject constructor(
 						history.copy(
 							chapterId = chapter.id,
 							percent = result,
+							chaptersCount = chaptersCount,
 						),
 					)
 				}
